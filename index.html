@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Married Life ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff4d6d,#7b2ff7);
+overflow:hidden;
+height:100vh;
+}
+
+.page{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+h1{
+color:white;
+font-size:50px;
+text-align:center;
+margin-bottom:30px;
+text-shadow:0 0 20px white;
+}
+
+input{
+width:320px;
+padding:15px;
+font-size:22px;
+border:none;
+outline:none;
+border-radius:12px;
+text-align:center;
+}
+
+button{
+margin-top:20px;
+padding:15px 40px;
+font-size:22px;
+border:none;
+border-radius:50px;
+background:#ff1744;
+color:white;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+#error{
+color:yellow;
+margin-top:15px;
+font-size:22px;
+}
+
+#mainPage{
+display:none;
+background:black;
+overflow:hidden;
+}
+
+.gallery{
+display:flex;
+gap:40px;
+margin-top:20px;
+z-index:5;
+}
+
+.gallery img{
+width:280px;
+height:360px;
+object-fit:cover;
+border-radius:25px;
+border:5px solid white;
+box-shadow:0 0 30px hotpink;
+}
+
+.flowText{
+position:absolute;
+top:40px;
+width:100%;
+text-align:center;
+font-size:40px;
+font-weight:bold;
+color:white;
+text-shadow:0 0 20px red;
+animation:glow 2s infinite alternate;
+z-index:10;
+}
+
+@keyframes glow{
+from{transform:scale(1);}
+to{transform:scale(1.1);}
+}
+
+.heart{
+position:absolute;
+bottom:-50px;
+font-size:30px;
+animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(0) scale(1);
+opacity:1;
+}
+100%{
+transform:translateY(-120vh) scale(2);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loginPage" class="page">
+
+<h1>💙 Happy Married Life ❤️</h1>
+
+<input
+id="pass"
+type="password"
+placeholder="Enter Password">
+
+<button onclick="checkPassword()">
+Unlock ❤️
+</button>
+
+<p id="error"></p>
+
+</div>
+
+<div id="mainPage" class="page">
+  <div class="flowText">
+<marquee behavior="alternate" scrollamount="10">
+❤️ Happy Married Life ❤️ Happy Married Life ❤️ Happy Married Life ❤️
+</marquee>
+</div>
+
+<div class="gallery">
+
+<img src="photo1.jpg" alt="Photo 1">
+
+<img src="photo2.jpg" alt="Photo 2">
+
+</div>
+
+<audio id="music" autoplay loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div id="hearts"></div>
+</div>
+
+<script>
+
+function checkPassword(){
+
+let pass=document.getElementById("pass").value;
+
+if(pass==="DURBIBAHO"){
+
+document.getElementById("loginPage").style.display="none";
+document.getElementById("mainPage").style.display="flex";
+
+let music=document.getElementById("music");
+
+music.play().catch(()=>{});
+
+startHearts();
+
+}else{
+
+document.getElementById("error").innerHTML="❌ Wrong Password";
+
+}
+
+}
+
+function startHearts(){
+
+setInterval(function(){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=Math.random()>0.5?"❤️":"💙";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*35)+"px";
+
+heart.style.animationDuration=(4+Math.random()*4)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(function(){
+
+heart.remove();
+
+},8000);
+
+},250);
+
+}
+
+</script>
+
+</body>
+</html>
